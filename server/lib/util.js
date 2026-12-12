@@ -44,11 +44,19 @@ export const ROLE_LABELS = {
 const secretFile = path.join(DATA_DIR, 'jwt.secret');
 let JWT_SECRET = process.env.JWT_SECRET;
 if (!JWT_SECRET) {
-  if (fs.existsSync(secretFile)) JWT_SECRET = fs.readFileSync(secretFile, 'utf8').trim();
-  else {
-    JWT_SECRET = crypto.randomBytes(48).toString('hex');
-    fs.writeFileSync(secretFile, JWT_SECRET, { mode: 0o600 });
+  try {
+    if (fs.existsSync(secretFile)) JWT_SECRET = fs.readFileSync(secretFile, 'utf8').trim();
+    else {
+      JWT_SECRET = crypto.randomBytes(48).toString('hex');
+      fs.writeFileSync(secretFile, JWT_SECRET, { mode: 0o600 });
+    }
+  } catch {
+    JWT_SECRET = 'karya-hrms-cloudflare-worker-secret-2026';
   }
+}
+
+export function setJwtSecret(secret) {
+  if (secret) JWT_SECRET = secret;
 }
 
 export const signToken = (user) =>

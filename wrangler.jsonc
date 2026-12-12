@@ -1,13 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "open-hands",
+  "main": "server/worker.js",
   "compatibility_date": "2026-12-12",
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
     "directory": "./client/dist",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "karya-hrms",
+      "database_id": "913d2cdd-f173-4036-a97d-7d42b6669015"
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

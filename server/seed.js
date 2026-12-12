@@ -1,5 +1,6 @@
 process.env.TZ = process.env.TZ || 'Asia/Kolkata';
 
+import './db-mysql.js';
 import bcrypt from 'bcryptjs';
 import { db, localDate, addDays, saveSettings, DEFAULT_SETTINGS, nowIso } from './db.js';
 import { buildApprovalSteps, recalcBalances, ensureBalances, leaveDays } from './lib/domain.js';
