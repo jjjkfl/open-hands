@@ -24,6 +24,9 @@
   "devDependencies": {
     "concurrently": "^9.1.2"
   },
+  "overrides": {
+    "iconv-lite": "^0.7.0"
+  },
   "allowScripts": {
     "better-sqlite3@12.11.1": true
   }
