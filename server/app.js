@@ -25,7 +25,38 @@ export function createApp() {
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
-  app.use(express.json({ limit: '1mb' }));
+  app.use((req, res, next) => {
+    const ct = req.headers['content-type'] || '';
+    if (!ct.includes('application/json')) return next();
+    const chunks = [];
+    let size = 0;
+    const limit = 1024 * 1024;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > limit) {
+        const err = new Error('Payload too large');
+        err.type = 'entity.too.large';
+        req.destroy();
+        return next(err);
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      if (size > limit) return;
+      const raw = Buffer.concat(chunks).toString('utf8').trim();
+      if (!raw) {
+        req.body = {};
+        return next();
+      }
+      try {
+        req.body = JSON.parse(raw);
+        next();
+      } catch {
+        next(new ApiError(400, 'Invalid JSON body.'));
+      }
+    });
+    req.on('error', next);
+  });
   app.use(cookieParser());
 
   app.use((req, res, next) => {
