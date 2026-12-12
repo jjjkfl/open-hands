@@ -1,0 +1,11 @@
+node_modules/
+client/node_modules/
+client/dist/
+.env
+server/data/karya.db
+server/data/karya.db-shm
+server/data/karya.db-wal
+server/data/jwt.secret
+server/data/uploads/
+*.log
+.DS_Store
