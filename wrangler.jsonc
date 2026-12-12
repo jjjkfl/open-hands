@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "open-hands",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./client/dist",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
